@@ -21,7 +21,7 @@
 <div class="overlay" id="overlay"><div><div class="eyebrow">ORDERS ARE STACKING UP</div><h2 id="overlayTitle">WELCOME TO THE GRILL!</h2><p class="muted" id="overlayText">Cook each patty by hitting the gold timing zone on BOTH sides. Then add every topping in the exact order on the ticket before time runs out. Three orders per level. Three mistakes and your shift is over!</p><input id="playerName" maxlength="18" placeholder="Chef name for leaderboard" style="display:none"><button class="primary" id="primary">START YOUR SHIFT</button><button class="secondary" id="secondary" style="display:none">BACK TO GAMES</button></div></div>
 <script>
 const SUPABASE_URL="https://wxeseaandcdntnyrvjjy.supabase.co",SUPABASE_KEY="sb_publishable_-_ZQm_qWcO3HIu1tGNCALw_VbifkvMB";
-(()=>{const $=id=>document.getElementById(id);let level=1,score=0,orders=0,hearts=3,combo=0,phase=0,heat=0,dir=1,deadline=14,playing=false,last=0,raf=0,recipe=[],ingredientIndex=0,submitting=false,best=Number(localStorage.getItem('grill_best')||0),bestLevel=Number(localStorage.getItem('grill_level')||0),cookCenter=65,cookWidth=18;
+(()=>{const $=id=>document.getElementById(id);let level=1,score=0,orders=0,hearts=3,combo=0,phase=0,heat=0,dir=1,deadline=14,playing=false,last=0,raf=0,recipe=[],ingredientIndex=0,submitting=false,lastDish=-1,best=0,bestLevel=0,cookCenter=65,cookWidth=18;try{best=Number(localStorage.getItem('grill_best')||0);bestLevel=Number(localStorage.getItem('grill_level')||0)}catch(e){}
 const menu=[{name:'CLASSIC CHEESEBURGER',items:['Mustard','Ketchup','Pickles','Onion','Cheese'],cook:'MEDIUM'},{name:'BBQ BACON STACK',items:['BBQ Sauce','Bacon','Cheese','Onion'],cook:'MEDIUM WELL'},{name:'GARDEN VEGGIE BURGER',items:['Lettuce','Tomato','Onion','Pickles'],cook:'WELL DONE'},{name:'DOUBLE CHEESE MELT',items:['Cheese','Cheese','Ketchup','Pickles'],cook:'MEDIUM RARE'},{name:'MUSHROOM SWISS BURGER',items:['Mushrooms','Swiss Cheese','Lettuce','House Sauce'],cook:'MEDIUM'},{name:'SPICY JALAPENO BURGER',items:['Jalapenos','Pepper Jack','Lettuce','Chipotle Sauce'],cook:'MEDIUM WELL'},{name:'BREAKFAST BURGER',items:['Cheese','Bacon','Fried Egg','Ketchup'],cook:'MEDIUM'},{name:'ONION RING BBQ BURGER',items:['BBQ Sauce','Onion Rings','Cheddar','Bacon'],cook:'WELL DONE'},{name:'PICKLE MONSTER',items:['House Sauce','Pickles','Pickles','Cheese','Lettuce'],cook:'MEDIUM RARE'},{name:'THE WORKS BURGER',items:['Ketchup','Mustard','Cheese','Bacon','Lettuce','Tomato','Onion'],cook:'MEDIUM'}];
 const allItems=['Cheese','Cheddar','Swiss Cheese','Pepper Jack','Lettuce','Tomato','Bacon','Pickles','Onion','BBQ Sauce','House Sauce','Mustard','Ketchup','Mushrooms','Jalapenos','Chipotle Sauce','Fried Egg','Onion Rings'];
 const ticketTypes=['DINE-IN','DRIVE-THRU','TAKEOUT','DELIVERY'];const customers=['ALEX','JAMIE','MORGAN','TAYLOR','CASEY','RILEY','JORDAN','SAM'];
@@ -61,7 +61,7 @@ $('flip').onclick=flip;$('plate').onclick=plate;$('primary').onclick=start;$('re
  }
  function begin(){
    if(active)return;
-   active=true;sessionId=crypto.randomUUID();startedAt=new Date().toISOString();send('start');
+   active=true;sessionId=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(16).slice(2));startedAt=new Date().toISOString();send('start');
  }
  function finish(){
    if(!active)return;
