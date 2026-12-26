@@ -16,7 +16,7 @@
 <div class="overlay" id="overlay"><div class="modal"><div class="eyebrow">CAN YOU FIND IT?</div><h2 id="modalTitle">WHERE'S THE 10MM?</h2><p id="modalText">A fresh garage scene every level. Find the tiny 10mm socket before the clock hits zero. Every level gets harder.</p><button class="btn" id="primary" onclick="startGame()">START THE HUNT</button><button class="btn" id="secondary" style="background:#35483a;color:#eff7e9" onclick="loadBoard()">REFRESH LEADERBOARD</button></div></div>
 <script>
 const SUPABASE_URL="https://wxeseaandcdntnyrvjjy.supabase.co";
-const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJvbGUiOiJhbm9uIiwiaWF0IjoxNzk4MjMwNDQzLCJleHAiOjIxMTM4MDY0NDN9";
+const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind4ZXNlYWFuZGNkbnRueXJ2amp5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMzA0NDMsImV4cCI6MjExMzgwNjQ0M30.aVPOsXbD4gt0H8f_-PV6qJugecRDC5-IuJ7xpYYudgg";
 const $=id=>document.getElementById(id),canvas=$('scene'),ctx=canvas.getContext('2d');
 let level=1,score=0,remaining=25,total=25,running=false,raf=0,last=0,target=null,objects=[],seed=1,submitting=false;
 const palettes=[['#59634f','#c2a77d','#35483b'],['#59606a','#9b8065','#29333c'],['#6d5847','#d0b98e','#414b3b'],['#394b52','#b2a17b','#58614d'],['#675c4e','#a7a69a','#3c4641'],['#515b69','#b79a70','#3d473e']];
