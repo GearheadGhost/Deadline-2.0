@@ -23,7 +23,7 @@ const W=440,H=760,GRAVITY=1450;
 let score=0,balls=3,playing=false,ended=false,ball=null,frame=0,last=0,leftHeld=false,rightHeld=false,serveWait=0,saving=false;
 let best=0;try{best=Number(localStorage.getItem('gg_pinball_best')||0)}catch(e){}$('best').textContent=best.toLocaleString();
 const bumpers=[{x:115,y:225,r:29,points:150,color:'#e83b52',cool:0},{x:325,y:225,r:29,points:150,color:'#3888df',cool:0},{x:220,y:345,r:39,points:500,color:'#e8c75e',cool:0},{x:115,y:430,r:24,points:250,color:'#3888df',cool:0},{x:325,y:430,r:24,points:250,color:'#e83b52',cool:0},{x:220,y:145,r:22,points:300,color:'#e8c75e',cool:0}];
-const posts=[{x:55,y:330},{x:385,y:330},{x:72,y:505},{x:368,y:505},{x:160,y:520},{x:280,y:520}];
+const posts=[{x:55,y:330},{x:340,y:330},{x:72,y:505},{x:340,y:505},{x:160,y:520},{x:280,y:520}];
 const flippers=[{x:135,y:640,side:-1},{x:305,y:640,side:1}];
 function updateStats(){ $('score').textContent=score.toLocaleString();$('balls').textContent=balls;$('best').textContent=Math.max(best,score).toLocaleString() }
 function award(n){score+=n;if(score>best){best=score;try{localStorage.setItem('gg_pinball_best',String(best))}catch(e){}}updateStats()}
