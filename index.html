@@ -77,6 +77,6 @@ $('reload').onclick=()=>{if(!playing||paused)return;let cap=cfg().ammo;if(ammo>=
 $('pause').onclick=()=>{if(playing){paused=true;cancelAnimationFrame(raf);show('MISSION PAUSED','Timer stopped.','RESUME MISSION',()=>{paused=false;$('overlay').style.display='none';last=performance.now();raf=requestAnimationFrame(tick)})}};
 $('scope').onclick=()=>{if(playing){zoom=zoom>=guns[(level-1)%5][2]?1:zoom+1;update()}};
 $('refresh').onclick=loadBoard;
-makeTargets();update();draw();loadBoard();
+$('start').onclick=start;makeTargets();update();draw();loadBoard();
 })();
 </script></body></html>
