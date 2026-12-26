@@ -61,7 +61,7 @@ function move(dir){if(!running)return;let dx=0,dy=0;if(dir==='up')dy=-1;if(dir==
  let index=powerups.findIndex(p=>p.x===nx&&p.y===ny);if(index>=0){let p=powerups.splice(index,1)[0];boostUntil=performance.now()+5000;$('message').textContent=(p.type==='trump'?'🇺🇸 TRUMP BOOST!':'🛞 TIRE BOOST!')+' — SPEED x2!';}
  draw();stats();if(nx===exit.x&&ny===exit.y)winLevel();
 }
-function beginHold(dir){endHold();move(dir);moveDir=dir;let delay=performance.now()<boostUntil?70:130;moveTimer=setInterval(()=>{if(running)move(moveDir);},delay)}
+function beginHold(dir){endHold();move(dir);moveDir=dir;let steps=0;moveTimer=setInterval(()=>{if(running){steps++;if(performance.now()<boostUntil||steps%2===0)move(moveDir)}},70)}
 function endHold(){if(moveTimer)clearInterval(moveTimer);moveTimer=null;moveDir=''}
 document.querySelectorAll('.move').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);beginHold(b.dataset.dir)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,endHold));});
 document.addEventListener('keydown',e=>{let d={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'}[e.key];if(d){e.preventDefault();if(!moveDir)beginHold(d)}});document.addEventListener('keyup',endHold);
