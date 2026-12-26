@@ -24,7 +24,7 @@ let score=0,balls=3,playing=false,ended=false,ball=null,frame=0,last=0,leftHeld=
 let best=0;try{best=Number(localStorage.getItem('gg_pinball_best')||0)}catch(e){}$('best').textContent=best.toLocaleString();
 const bumpers=[{x:115,y:225,r:29,points:150,color:'#e83b52',cool:0},{x:325,y:225,r:29,points:150,color:'#3888df',cool:0},{x:220,y:345,r:39,points:500,color:'#e8c75e',cool:0},{x:115,y:430,r:24,points:250,color:'#3888df',cool:0},{x:325,y:430,r:24,points:250,color:'#e83b52',cool:0},{x:220,y:145,r:22,points:300,color:'#e8c75e',cool:0}];
 const posts=[{x:55,y:330},{x:340,y:330},{x:72,y:505},{x:340,y:505},{x:160,y:520},{x:280,y:520}];
-const flippers=[{x:135,y:640,side:-1},{x:305,y:640,side:1}];
+const flippers=[{x:70,y:640,side:1},{x:370,y:640,side:-1}];
 function updateStats(){ $('score').textContent=score.toLocaleString();$('balls').textContent=balls;$('best').textContent=Math.max(best,score).toLocaleString() }
 function award(n){score+=n;if(score>best){best=score;try{localStorage.setItem('gg_pinball_best',String(best))}catch(e){}}updateStats()}
 function resetBall(){ball={x:390,y:675,vx:0,vy:0,r:12,active:false,trail:[],hitCooldown:{}};serveWait=0.8}
@@ -39,8 +39,8 @@ if(ball.x<28){ball.x=28;ball.vx=Math.abs(ball.vx)*.78}if(ball.x>412){ball.x=412;
 if(ball.y<220&&ball.x>354&&ball.vx>-760){ball.vx=-760}if(ball.y>220&&ball.y<610&&ball.x>354&&ball.x<370&&ball.vx<0){ball.x=365;ball.vx=Math.abs(ball.vx)*.65}
 for(let i=0;i<bumpers.length;i++){let b=bumpers[i],dx=ball.x-b.x,dy=ball.y-b.y,d=Math.hypot(dx,dy),min=ball.r+b.r;if(d<min&&d>.001){let nx=dx/d,ny=dy/d;ball.x=b.x+nx*(min+.5);ball.y=b.y+ny*(min+.5);let dot=ball.vx*nx+ball.vy*ny;if(dot<0){ball.vx-=1.9*dot*nx;ball.vy-=1.9*dot*ny}ball.vx+=nx*130;ball.vy+=ny*130;if((ball.hitCooldown['b'+i]||0)<=0){award(b.points);ball.hitCooldown['b'+i]=.25}}}
 for(let i=0;i<posts.length;i++){let p=posts[i],dx=ball.x-p.x,dy=ball.y-p.y,d=Math.hypot(dx,dy),min=ball.r+7;if(d<min&&d>.001){let nx=dx/d,ny=dy/d;ball.x=p.x+nx*(min+.5);ball.y=p.y+ny*(min+.5);let dot=ball.vx*nx+ball.vy*ny;if(dot<0){ball.vx-=1.8*dot*nx;ball.vy-=1.8*dot*ny}if((ball.hitCooldown['p'+i]||0)<=0){award(50);ball.hitCooldown['p'+i]=.3}}}
-const leftEnd=leftHeld?{x:218,y:585}:{x:218,y:656},rightEnd=rightHeld?{x:222,y:585}:{x:222,y:656};
-if(leftHeld)lineHit(flippers[0].x,flippers[0].y,leftEnd.x,leftEnd.y,-1);if(rightHeld)lineHit(flippers[1].x,flippers[1].y,rightEnd.x,rightEnd.y,1);
+const leftEnd=leftHeld?{x:220,y:585}:{x:220,y:656},rightEnd=rightHeld?{x:220,y:585}:{x:220,y:656};
+if(leftHeld)lineHit(flippers[0].x,flippers[0].y,leftEnd.x,leftEnd.y,1);if(rightHeld)lineHit(flippers[1].x,flippers[1].y,rightEnd.x,rightEnd.y,-1);
 if(ball.y>H+25){endBall();return}
 ball.vx=Math.max(-820,Math.min(820,ball.vx));ball.vy=Math.max(-1450,Math.min(1450,ball.vy));
 }
@@ -58,7 +58,7 @@ posts.forEach(p=>{ctx.fillStyle='#f4d77d';ctx.beginPath();ctx.arc(p.x,p.y,7,0,Ma
 ctx.strokeStyle='#f1d47b';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(354,220);ctx.lineTo(354,610);ctx.stroke();ctx.fillStyle='#9dc8ff';ctx.font='bold 10px system-ui';ctx.fillText('LAUNCH LANE',390,238);
 ctx.fillStyle='#fff';ctx.font='bold 11px system-ui';ctx.fillText('KEEP IT ALIVE!',220,565);
 function drawFlipper(x,y,end,on,color){ctx.lineCap='round';ctx.strokeStyle='#f3d77d';ctx.lineWidth=23;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(end.x,end.y);ctx.stroke();ctx.strokeStyle=color;ctx.lineWidth=15;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(end.x,end.y);ctx.stroke();ctx.fillStyle='#f2d77c';ctx.beginPath();ctx.arc(x,y,13,0,Math.PI*2);ctx.fill()}
-drawFlipper(135,640,leftHeld?{x:218,y:585}:{x:218,y:656},leftHeld,'#d8324b');drawFlipper(305,640,rightHeld?{x:222,y:585}:{x:222,y:656},rightHeld,'#fff');
+drawFlipper(70,640,leftHeld?{x:220,y:585}:{x:220,y:656},leftHeld,'#d8324b');drawFlipper(370,640,rightHeld?{x:220,y:585}:{x:220,y:656},rightHeld,'#fff');
 ctx.fillStyle='#e8c96b';ctx.beginPath();ctx.arc(390,675,17,0,Math.PI*2);ctx.fill();ctx.fillStyle='#1c2740';ctx.font='bold 9px system-ui';ctx.fillText('BALL',390,678);
 if(ball){ball.trail.forEach((p,i)=>{ctx.globalAlpha=(i+1)/ball.trail.length*.3;ctx.fillStyle='#ffe8a3';ctx.beginPath();ctx.arc(p.x,p.y,ball.r*(i+1)/ball.trail.length,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;drawTrump(ball.x,ball.y,ball.r)}
 if(!ball?.active&&playing){ctx.fillStyle='#fff';ctx.font='bold 12px system-ui';ctx.fillText('BALL READY',390,615)}
