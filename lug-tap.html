@@ -33,4 +33,43 @@ function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':
 async function loadBoard(){try{let r=await fetch(SUPABASE_URL+'/rest/v1/lug_tap_scores?select=player_name,high_score,level_reached&order=level_reached.desc,high_score.desc&limit=10',{headers:{apikey:SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY}});if(!r.ok)throw Error();let rows=await r.json();$('board').innerHTML=rows.length?rows.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+escapeHTML(x.player_name)+'</td><td>'+Number(x.level_reached)+'</td><td>'+Number(x.high_score).toLocaleString()+'</td></tr>').join(''):'<tr><td colspan="4">No scores yet. Be the first!</td></tr>';$('boardStatus').textContent='Live global leaderboard · Top 10'}catch(e){$('boardStatus').textContent='Leaderboard is unavailable right now. Please refresh.'}}
 $('tapButton').addEventListener('click',tap);$('primary').onclick=start;$('refresh').onclick=loadBoard;update();loadBoard();
 })();
-</script></body></html>
+</script>
+<script>
+(()=> {
+ const API='https://wxeseaandcdntnyrvjjy.supabase.co/functions/v1/game-activity';
+ const KEY='sb_publishable_-_ZQm_qWcO3HI1u1tGNCALw_VbifkvMB';
+ const GAME="LUG TAP";
+ let sessionId='',startedAt='',active=false,lastName='';
+ const nameInput=document.getElementById('playerName');
+ const playerName=()=>((nameInput&&nameInput.value)||'Guest').replace(/[<>]/g,'').trim().slice(0,18)||'Guest';
+ function send(event,keepalive=false){
+   if(!sessionId)return;
+   const name=playerName();
+   lastName=name;
+   fetch(API,{method:'POST',keepalive,headers:{'Content-Type':'application/json','apikey':KEY},
+     body:JSON.stringify({action:'track',event,session_id:sessionId,game:GAME,player_name:name,started_at:startedAt})}).catch(()=>{});
+ }
+ function begin(){
+   if(active)return;
+   active=true;sessionId=crypto.randomUUID();startedAt=new Date().toISOString();send('start');
+ }
+ function finish(){
+   if(!active)return;
+   send('end',true);active=false;
+ }
+ function sync(){
+   const overlay=document.getElementById('overlay');
+   if(!overlay)return;
+   const playing=getComputedStyle(overlay).display==='none' && document.visibilityState==='visible';
+   if(playing)begin();else if(active && getComputedStyle(overlay).display!=='none')finish();
+ }
+ const overlay=document.getElementById('overlay');
+ if(overlay)new MutationObserver(sync).observe(overlay,{attributes:true,attributeFilter:['style','class','hidden']});
+ if(nameInput)nameInput.addEventListener('input',()=>{if(sessionId)send(active?'heartbeat':'end')});
+ setInterval(()=>{sync();if(active&&document.visibilityState==='visible')send('heartbeat')},20000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync()});
+ window.addEventListener('pagehide',()=>finish());
+ setTimeout(sync,250);
+})();
+</script>
+</body></html>
