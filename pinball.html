@@ -40,7 +40,7 @@ if(ball.y<145&&ball.x>354){ball.vx-=220*step}if(ball.y>145&&ball.y<610&&ball.x>3
 for(let i=0;i<bumpers.length;i++){let b=bumpers[i],dx=ball.x-b.x,dy=ball.y-b.y,d=Math.hypot(dx,dy),min=ball.r+b.r;if(d<min&&d>.001){let nx=dx/d,ny=dy/d;ball.x=b.x+nx*(min+.5);ball.y=b.y+ny*(min+.5);let dot=ball.vx*nx+ball.vy*ny;if(dot<0){ball.vx-=1.9*dot*nx;ball.vy-=1.9*dot*ny}ball.vx+=nx*130;ball.vy+=ny*130;if((ball.hitCooldown['b'+i]||0)<=0){award(b.points);ball.hitCooldown['b'+i]=.25}}}
 for(let i=0;i<posts.length;i++){let p=posts[i],dx=ball.x-p.x,dy=ball.y-p.y,d=Math.hypot(dx,dy),min=ball.r+7;if(d<min&&d>.001){let nx=dx/d,ny=dy/d;ball.x=p.x+nx*(min+.5);ball.y=p.y+ny*(min+.5);let dot=ball.vx*nx+ball.vy*ny;if(dot<0){ball.vx-=1.8*dot*nx;ball.vy-=1.8*dot*ny}if((ball.hitCooldown['p'+i]||0)<=0){award(50);ball.hitCooldown['p'+i]=.3}}}
 const leftEnd=leftHeld?{x:218,y:585}:{x:218,y:656},rightEnd=rightHeld?{x:222,y:585}:{x:222,y:656};
-lineHit(flippers[0].x,flippers[0].y,leftEnd.x,leftEnd.y,-1);lineHit(flippers[1].x,flippers[1].y,rightEnd.x,rightEnd.y,1);
+if(leftHeld)lineHit(flippers[0].x,flippers[0].y,leftEnd.x,leftEnd.y,-1);if(rightHeld)lineHit(flippers[1].x,flippers[1].y,rightEnd.x,rightEnd.y,1);
 if(ball.y>H+25){endBall();return}
 ball.vx=Math.max(-820,Math.min(820,ball.vx));ball.vy=Math.max(-1250,Math.min(1250,ball.vy));
 }
