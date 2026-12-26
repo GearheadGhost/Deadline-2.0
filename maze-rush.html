@@ -8,7 +8,7 @@
 <div class="stats"><div class="stat"><small>LEVEL</small><b id="level">1</b></div><div class="stat"><small>SCORE</small><b id="score">0</b></div><div class="stat"><small>TIME LEFT</small><b id="time">45.0</b></div><div class="stat"><small>SPEED</small><b id="speed">1×</b></div></div>
 <div class="timer"><div id="bar"></div></div>
 <div class="mazeWrap"><canvas id="maze" class="maze" width="900" height="650" aria-label="Maze game. Navigate to the green exit."></canvas></div>
-<div class="legend"><span>🟩 EXIT</span><span>🟨 YOU</span><span>🇺🇸 TRUMP = SPEED</span><span>🛞 TIRE = SPEED</span></div>
+<div class="legend"><span>🟩 EXIT</span><span>🟨 YOU</span><span>🟨 TRUMP HEAD = SPEED</span><span>🛞 TIRE = SPEED</span></div>
 <div class="controls">
 <button class="move up" data-dir="up" aria-label="Move up">▲</button>
 <button class="move left" data-dir="left" aria-label="Move left">◀</button>
@@ -50,7 +50,7 @@ function draw(){
  }
  ctx.fillStyle='#38c76a';ctx.fillRect(ox+exit.x*s+s*.13,oy+exit.y*s+s*.13,s*.74,s*.74);
  ctx.fillStyle='#092d17';ctx.font='bold '+Math.floor(s*.55)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('E',ox+(exit.x+.5)*s,oy+(exit.y+.5)*s);
- powerups.forEach(p=>{ctx.font=Math.floor(s*.72)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(p.type==='trump'?'🇺🇸':'🛞',ox+(p.x+.5)*s,oy+(p.y+.5)*s)});
+ powerups.forEach(p=>{let cx=ox+(p.x+.5)*s,cy=oy+(p.y+.5)*s;if(p.type==='trump'){ctx.fillStyle='#e9a36e';ctx.beginPath();ctx.arc(cx,cy,s*.32,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#70452e';ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle='#f4c94f';ctx.beginPath();ctx.ellipse(cx,cy-s*.2,s*.34,s*.19,-.15,Math.PI,Math.PI*2);ctx.fill();ctx.beginPath();ctx.moveTo(cx-s*.3,cy-s*.15);ctx.quadraticCurveTo(cx+s*.05,cy-s*.5,cx+s*.34,cy-s*.22);ctx.quadraticCurveTo(cx+s*.2,cy-s*.02,cx-s*.3,cy-s*.15);ctx.fill();ctx.fillStyle='#33271e';ctx.beginPath();ctx.arc(cx-s*.12,cy-s*.02,1.5,0,7);ctx.arc(cx+s*.12,cy-s*.02,1.5,0,7);ctx.fill();ctx.strokeStyle='#8c4e39';ctx.beginPath();ctx.arc(cx,cy+s*.13,s*.1,.15,Math.PI-.15);ctx.stroke()}else{ctx.font=Math.floor(s*.72)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('🛞',cx,cy)}});
  ctx.fillStyle='#f5d34e';ctx.beginPath();ctx.arc(ox+(player.x+.5)*s,oy+(player.y+.5)*s,s*.34,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#44320b';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#17200f';ctx.beginPath();ctx.arc(ox+(player.x+.5)*s,oy+(player.y+.5)*s,s*.1,0,Math.PI*2);ctx.fill();
 }
 function stats(){ $('level').textContent=level;$('score').textContent=score.toLocaleString();$('time').textContent=timeLeft.toFixed(1);$('bar').style.width=Math.max(0,timeLeft/seconds*100)+'%';$('speed').textContent=performance.now()<boostUntil?'2×':'1×'}
