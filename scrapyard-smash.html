@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101713"><title>SCRAPYARD SMASH</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#0b120e;color:#f2f5ed;font:16px system-ui,sans-serif;touch-action:manipulation}
+main{max-width:760px;margin:auto;padding:14px}.nav{display:inline-block;color:#c7d8b9;text-decoration:none;border:1px solid #536451;border-radius:10px;padding:9px 12px;font-weight:800;margin-bottom:10px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}.eyebrow{font-size:10px;letter-spacing:3px;color:#ffc36f;font-weight:900}h1{font-size:clamp(32px,8vw,48px);line-height:1;margin:5px 0 8px;letter-spacing:1px}.sub,.hint{color:#b9c6b5;font-size:13px;line-height:1.45}
+.panel{background:#17231a;border:1px solid #435743;border-radius:16px;padding:12px;margin:12px 0;box-shadow:0 10px 30px #0005}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#0d160f;border:1px solid #344736;border-radius:12px;padding:9px;text-align:center}.stat small{display:block;color:#aebba8;font-size:10px;letter-spacing:1px;font-weight:800}.stat strong{font-size:25px;font-variant-numeric:tabular-nums}
+#arena{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.hole{aspect-ratio:1/1;border:2px solid #4a5b47;border-radius:15px;background:radial-gradient(ellipse at 50% 70%,#344334,#172119 65%);color:#fff;font-size:clamp(30px,9vw,54px);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;box-shadow:inset 0 -8px 0 #080e09;user-select:none;-webkit-user-select:none;padding:0}.hole:active{transform:scale(.96)}.hole span{filter:drop-shadow(0 4px 2px #0008)}.hole.good{border-color:#9cbf68;background:radial-gradient(ellipse,#425c32,#172119 72%)}.hole.gold{border-color:#ffc34d;background:radial-gradient(ellipse,#72531c,#172119 72%)}.hole.bad{border-color:#d75a4b;background:radial-gradient(ellipse,#63251f,#172119 72%)}.hole:disabled{opacity:1}
+button.action{border:0;border-radius:12px;background:#e7ad43;color:#17170e;font-weight:950;font-size:17px;padding:14px 18px;width:100%;cursor:pointer;box-shadow:0 4px 0 #8e5b17}button.action:active{transform:translateY(2px);box-shadow:0 2px 0 #8e5b17}button.secondary{background:#29382b;color:#eff5e8;border:1px solid #536451;box-shadow:none}
+#message{text-align:center;min-height:22px;color:#f8d38b;font-weight:800;font-size:13px;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 5px;border-bottom:1px solid #354536;text-align:left}th{color:#b9c6b5;font-size:10px;letter-spacing:1px}
+.overlay{position:fixed;inset:0;background:#050906eF;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal{width:min(430px,100%);background:#19251b;border:1px solid #667653;border-radius:18px;padding:20px;text-align:center}.modal h2{margin:0 0 8px;font-size:28px}.modal input{width:100%;padding:14px;border-radius:10px;border:1px solid #64765b;background:#0c150e;color:white;font-size:18px;margin:10px 0}
+@media(min-width:600px){main{padding:22px}.hole{aspect-ratio:1.12}}
+</style></head>
+<body><main>
+<a class="nav" href="games.html">← ALL GAMES</a>
+<header><div><div class="eyebrow">GEARHEAD GHOST ARCADE</div><h1>SCRAPYARD SMASH</h1><div class="sub">Smash bolts. Dodge gremlins. Chase the high score.</div></div><div style="font-size:42px">🔧</div></header>
+<section class="panel">
+<div class="stats"><div class="stat"><small>SCORE</small><strong id="score">0</strong></div><div class="stat"><small>TIME</small><strong id="time">30</strong></div><div class="stat"><small>COMBO</small><strong id="combo">x1</strong></div></div>
+<div id="message">Tap START, then smash the good stuff!</div>
+<div id="arena" aria-label="Game board"><button class="hole" data-i="0" aria-label="Empty scrap pile" disabled><span>🕳️</span></button><button class="hole" data-i="1" aria-label="Empty scrap pile" disabled><span>🕳️</span></button><button class="hole" data-i="2" aria-label="Empty scrap pile" disabled><span>🕳️</span></button><button class="hole" data-i="3" aria-label="Empty scrap pile" disabled><span>🕳️</span></button><button class="hole" data-i="4" aria-label="Empty scrap pile" disabled><span>🕳️</span></button><button class="hole" data-i="5" aria-label="Empty scrap pile" disabled><span>🕳️</span></button><button class="hole" data-i="6" aria-label="Empty scrap pile" disabled><span>🕳️</span></button><button class="hole" data-i="7" aria-label="Empty scrap pile" disabled><span>🕳️</span></button><button class="hole" data-i="8" aria-label="Empty scrap pile" disabled><span>🕳️</span></button></div>
+<p class="hint">🔩 Bolt = 10 pts · ⚙️ Gear = 25 pts · 🏆 Golden wrench = 100 pts · 👾 Gremlin = lose 2 seconds and break your combo. Empty holes are safe.</p>
+<button class="action" id="start">START SMASHING</button>
+</section>
+<section class="panel"><header><strong>🏆 GLOBAL TOP 10</strong><button class="action secondary" id="refresh" style="width:auto;padding:8px 12px;font-size:12px">REFRESH</button></header><table><thead><tr><th>#</th><th>PLAYER</th><th>SCORE</th></tr></thead><tbody id="board"><tr><td colspan="3">Loading leaderboard…</td></tr></tbody></table><p class="hint">Personal best on this device: <b id="best">0</b></p></section>
+</main>
+<div class="overlay" id="over"><div class="modal"><div class="eyebrow">SHIFT COMPLETE</div><h2 id="resultTitle">NICE SMASHING!</h2><p id="resultText">Your score: 0</p><label for="player">Enter your name for the leaderboard</label><input id="player" maxlength="18" autocomplete="nickname" placeholder="Your name"><button class="action" id="save">SUBMIT SCORE</button><button class="action secondary" id="again" style="margin-top:10px">PLAY AGAIN</button><div id="saveStatus" class="hint"></div></div></div>
+<script>
+(()=> {
+const $=id=>document.getElementById(id), cells=[...document.querySelectorAll('.hole')];
+const API='https://wxeseaandcdntnyrvjjy.supabase.co/rest/v1/scrapyard_smash_scores';
+const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind4ZXNlYWFuZGNkbnRueXJ2amp5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMzA0NDMsImV4cCI6MjExMzgwNjQ0M30.aVPOsXbD4gt0H8f_-PV6qJugecRDC5-IuJ7xpYYudgg';
+let score=0,time=30,combo=0,running=false,tick=null,spawn=null,active=new Map(),lastHit=0;
+let finalScore=0;
+function headers(extra={}){return Object.assign({'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},extra)}
+function paint(){ $('score').textContent=score.toLocaleString();$('time').textContent=time;$('combo').textContent='x'+Math.max(1,Math.min(5,1+Math.floor(combo/4))); }
+function clearCell(i){active.delete(i);cells[i].className='hole';cells[i].disabled=true;cells[i].innerHTML='<span>🕳️</span>';cells[i].setAttribute('aria-label','Empty scrap pile')}
+function clearBoard(){for(let i=0;i<9;i++)clearCell(i)}
+function showItem(i,type){const c=cells[i];active.set(i,type);c.className='hole '+(type==='gold'?'gold':type==='bad'?'bad':'good');c.disabled=false;c.innerHTML='<span>'+({bolt:'🔩',gear:'⚙️',gold:'🔧',bad:'👾'}[type])+'</span>';c.setAttribute('aria-label',type)}
+function spawnItems(){if(!running)return;const count=time<10?3:2;for(let n=0;n<count;n++){const free=cells.map((_,i)=>i).filter(i=>!active.has(i));if(!free.length)break;const i=free[Math.floor(Math.random()*free.length)];const r=Math.random();showItem(i,r<.07?'gold':r<.23?'bad':r<.55?'gear':'bolt');setTimeout(()=>{if(active.has(i))clearCell(i)},650+Math.random()*650)}}
+function hit(i){if(!running)return;const type=active.get(i);if(!type)return;clearCell(i);if(type==='bad'){combo=0;time=Math.max(0,time-2);$('message').textContent='GREMLIN! -2 seconds · combo broken';}else{combo++;const mult=Math.min(5,1+Math.floor(combo/4));const points=({bolt:10,gear:25,gold:100}[type])*mult;score+=points;$('message').textContent=(type==='gold'?'GOLDEN WRENCH! +':'+' )+points+' points · '+mult+'x multiplier';if(type==='gold')time=Math.min(30,time+1)}paint();if(time<=0)endGame()}
+function start(){if(running)return;clearInterval(tick);clearInterval(spawn);clearBoard();score=0;time=30;combo=0;running=true;paint();$('message').textContent='GO GO GO!';$('start').textContent='SMASHING…';$('start').disabled=true;$('over').style.display='none';spawnItems();spawn=setInterval(spawnItems,680);tick=setInterval(()=>{time--;paint();if(time<=0)endGame()},1000)}
+function endGame(){if(!running)return;running=false;clearInterval(tick);clearInterval(spawn);clearBoard();$('start').disabled=false;$('start').textContent='PLAY AGAIN';finalScore=score;let best=0;try{best=Number(localStorage.getItem('gg_scrapyard_best')||0);if(score>best){best=score;localStorage.setItem('gg_scrapyard_best',String(best))}}catch(e){}$('best').textContent=best.toLocaleString();$('resultTitle').textContent=score>=best&&score>0?'NEW PERSONAL BEST!':'SHIFT OVER';$('resultText').textContent='You smashed '+score.toLocaleString()+' points.';$('saveStatus').textContent='';$('over').style.display='flex';let name='';try{name=localStorage.getItem('gg_player_name')||''}catch(e){}$('player').value=name;$('player').focus()}
+async function loadBoard(){const b=$('board');b.innerHTML='<tr><td colspan="3">Loading…</td></tr>';try{const r=await fetch(API+'?select=player_name,high_score,created_at&order=high_score.desc,created_at.asc&limit=10',{headers:headers()});if(!r.ok)throw Error('HTTP '+r.status);const rows=await r.json();b.innerHTML=rows.length?rows.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+escapeHtml(x.player_name)+'</td><td>'+Number(x.high_score).toLocaleString()+'</td></tr>').join(''):'<tr><td colspan="3">No scores yet. Be the first!</td></tr>'}catch(e){b.innerHTML='<tr><td colspan="3">Leaderboard unavailable. Tap REFRESH.</td></tr>'}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function save(){const name=$('player').value.trim().slice(0,18);if(!name){$('saveStatus').textContent='Enter your name first.';return}const btn=$('save');btn.disabled=true;$('saveStatus').textContent='Submitting…';try{const r=await fetch(API,{method:'POST',headers:headers({'Prefer':'return=minimal'}),body:JSON.stringify({player_name:name,high_score:finalScore})});if(!r.ok){const t=await r.text();throw Error('HTTP '+r.status+' '+t.slice(0,120))}try{localStorage.setItem('gg_player_name',name)}catch(e){}$('saveStatus').textContent='Score submitted!';await loadBoard()}catch(e){$('saveStatus').textContent='Could not save score: '+e.message}finally{btn.disabled=false}}
+cells.forEach(c=>c.addEventListener('click',()=>hit(Number(c.dataset.i))));
+$('start').addEventListener('click',start);$('again').addEventListener('click',start);$('save').addEventListener('click',save);$('refresh').addEventListener('click',loadBoard);
+$('player').addEventListener('keydown',e=>{if(e.key==='Enter')save()});
+paint();loadBoard();
+})();
+</script></body></html>
