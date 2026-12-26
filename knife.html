@@ -95,4 +95,21 @@ $('primary').onclick=start;$('refresh').onclick=loadBoard;update();render();load
  setTimeout(sync,250);
 })();
 </script>
+<script>
+/* Remember the player's leaderboard name on this device across all games. */
+(()=>{
+  const key='gg_player_name';
+  const ids=['player','gameOverName','playerName'];
+  const fields=ids.map(id=>document.getElementById(id)).filter(Boolean);
+  let saved='';
+  try{saved=(localStorage.getItem(key)||'').slice(0,18)}catch(e){}
+  fields.forEach(field=>{
+    if(saved) field.value=saved;
+    field.addEventListener('input',()=>{
+      const name=field.value.trim().replace(/[<>]/g,'').slice(0,18);
+      try{if(name)localStorage.setItem(key,name);else localStorage.removeItem(key)}catch(e){}
+    });
+  });
+})();
+</script>
 </body></html>
