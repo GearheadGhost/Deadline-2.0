@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#080b19"><title>TRUMP CHOMP</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1b2450,#080b19 70%);color:#f8f3dc;font:16px system-ui,sans-serif;text-align:center;touch-action:manipulation}main{max-width:600px;margin:auto;padding:12px}.nav{display:inline-block;color:#ffe38b;text-decoration:none;border:1px solid #6c6a83;border-radius:9px;padding:9px 12px;font-weight:900;margin:4px}h1{margin:8px 0;color:#ffdc75;font-size:clamp(32px,8vw,46px);letter-spacing:2px}.sub{color:#c5c9df;font-size:13px}.hud{display:flex;justify-content:space-between;gap:8px;margin:10px 0;font-weight:900}.hud span{background:#171d3b;border:1px solid #414b7c;border-radius:9px;padding:8px 12px;flex:1}canvas{display:block;width:min(100%,456px);height:auto;margin:8px auto;background:#050817;border:3px solid #5966a5;border-radius:12px;image-rendering:pixelated}.controls{display:grid;grid-template-columns:repeat(3, minmax(70px,1fr));gap:8px;max-width:350px;margin:12px auto}.controls button,.kick,.start{border:0;border-radius:12px;min-height:54px;background:#ffcf66;color:#21172c;font-size:22px;font-weight:1000;box-shadow:0 4px 0 #a66c2d}.controls button:active,.kick:active,.start:active{transform:translateY(3px);box-shadow:0 1px 0 #a66c2d}.controls .empty{visibility:hidden}.kick{width:min(100%,350px);min-height:58px;background:#f07852;color:#fff;font-size:19px}.start{font-size:17px;padding:14px 24px}.help{color:#c5c9df;font-size:12px;line-height:1.5}.overlay{position:fixed;inset:0;background:#050817eF;display:grid;place-items:center;padding:18px;z-index:5}.modal{width:100%;max-width:420px;padding:24px;background:#171d3b;border:2px solid #ffcf66;border-radius:18px}.modal h2{font-size:28px;color:#ffdc75;margin:0 0 8px}.modal p{color:#d5d8e8;line-height:1.55}@media(min-width:700px){main{padding-top:18px}}
+</style></head><body><main>
+<a class="nav" href="games.html">☰ ALL GAMES</a>
+<h1>TRUMP CHOMP</h1><p class="sub">Chomp the maze. Dodge the ghosts. Give 'em the boot!</p>
+<div class="hud"><span>SCORE <b id="score">0</b></span><span>LEVEL <b id="level">1</b></span><span>LIVES <b id="lives">♥♥♥</b></span></div>
+<canvas id="game" width="456" height="456" aria-label="Trump Chomp maze game"></canvas>
+<div class="controls">
+<div class="empty"></div><button data-dir="up">▲</button><div class="empty"></div>
+<button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button>
+</div>
+<button class="kick" id="kick">🥾 KICK! <small id="kickText">READY</small></button>
+<p class="help">Use the arrows to move. Collect every gold dot. Tap KICK to stun nearby ghosts for a moment. The maze gets faster each level.</p>
+</main>
+<div class="overlay" id="overlay"><div class="modal"><h2 id="title">TRUMP CHOMP!</h2><p id="message">You're the blond-haired chomping head! Clear the maze, avoid the ghosts, and use your kick when they get too close.</p><button class="start" id="start">START GAME</button></div></div>
+<script>
+(()=>{
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
+const raw=[
+"###################",
+"#........#........#",
+"#.##.##..#..##.##..#",
+"#.................#",
+"#.##.#.#####.#.##..#",
+"#....#...#...#.....#",
+"####.###.#.###.#####",
+"####.#.......#.#####",
+"####.#.## ##.#.#####",
+"..... ... ... .....",
+"####.#.#####.#.#####",
+"####.#.......#.#####",
+"####.#.#####.#.#####",
+"#........#.........#",
+"#.##.##..#..##.##..#",
+"#...#.........#....#",
+"###.#.##...##.#.####",
+"#.................#",
+"###################"
+];
+const W=19,H=19,T=24;
+let map=[],dots=0,score=0,level=1,lives=3,player={x:9,y:9,dir:'left',want:'left'},ghosts=[],tick=0,kickUntil=0,kickReady=0,running=false,timer=0;
+const dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+function build(){map=raw.map(r=>r.split('').map(c=>c==='#'?1:c===' '?0:2));dots=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(map[y][x]===2)dots++;player={x:9,y:9,dir:'left',want:'left'};ghosts=[{x:8,y:8,color:'#ff617b'},{x:10,y:8,color:'#66e5ff'},{x:9,y:10,color:'#c18bff'}];}
+function wall(x,y){return x<0||y<0||x>=W||y>=H||map[y][x]===1}
+function move(o,d){let [dx,dy]=dirs[d];if(!wall(o.x+dx,o.y+dy)){o.x+=dx;o.y+=dy;return true}return false}
+function setDir(d){player.want=d}
+document.querySelectorAll('[data-dir]').forEach(b=>{b.addEventListener('click',()=>setDir(b.dataset.dir));});
+window.addEventListener('keydown',e=>{let k={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'}[e.key];if(k){e.preventDefault();setDir(k)}if(e.code==='Space'){e.preventDefault();kick()}});
+let sx=0,sy=0;canvas.addEventListener('touchstart',e=>{sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY},{passive:true});canvas.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))>18)setDir(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'))},{passive:true});
+function kick(){let now=Date.now();if(!running||now<kickReady)return;kickUntil=now+1900;kickReady=now+4200;ghosts.forEach(g=>{if(Math.abs(g.x-player.x)+Math.abs(g.y-player.y)<=3){g.x=9;g.y=9;score+=50}});updateHud()}
+$('kick').onclick=kick;
+function updateHud(){$('score').textContent=score;$('level').textContent=level;$('lives').textContent='♥'.repeat(lives)+'♡'.repeat(3-lives);$('kickText').textContent=Date.now()<kickReady?'RECHARGING':'READY'}
+function step(){if(!running)return;tick++;if(!wall(player.x+dirs[player.want][0],player.y+dirs[player.want][1]))player.dir=player.want;move(player,player.dir);
+if(map[player.y][player.x]===2){map[player.y][player.x]=0;score+=10;dots--;if(dots<=0){level++;build();}}
+ghosts.forEach((g,i)=>{if(Date.now()<kickUntil)return;let choices=Object.keys(dirs).filter(d=>!wall(g.x+dirs[d][0],g.y+dirs[d][1]));choices.sort((a,b)=>{let da=Math.abs(g.x+dirs[a][0]-player.x)+Math.abs(g.y+dirs[a][1]-player.y),db=Math.abs(g.x+dirs[b][0]-player.x)+Math.abs(g.y+dirs[b][1]-player.y);return da-db});let pick=Math.random()<.72?choices[0]:choices[Math.floor(Math.random()*choices.length)];if(pick)move(g,pick);});
+ghosts.forEach(g=>{if(g.x===player.x&&g.y===player.y){if(Date.now()<kickUntil){g.x=9;g.y=9;score+=100}else{lives--;player.x=9;player.y=9;if(lives<=0){end(false);return}}}});
+updateHud();draw();}
+function draw(){ctx.clearRect(0,0,456,456);for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(map[y][x]===1){ctx.fillStyle='#253b91';ctx.fillRect(x*T,y*T,T,T);ctx.strokeStyle='#6175dc';ctx.lineWidth=1.5;ctx.strokeRect(x*T+2,y*T+2,T-4,T-4)}else if(map[y][x]===2){ctx.fillStyle='#ffe9a6';ctx.beginPath();ctx.arc(x*T+12,y*T+12,2.6,0,Math.PI*2);ctx.fill()}}
+ghosts.forEach(g=>{ctx.fillStyle=Date.now()<kickUntil?'#a6f2a4':g.color;ctx.beginPath();ctx.arc(g.x*T+12,g.y*T+12,9,Math.PI,0);ctx.lineTo(g.x*T+21,g.y*T+21);ctx.lineTo(g.x*T+16,g.y*T+17);ctx.lineTo(g.x*T+12,g.y*T+21);ctx.lineTo(g.x*T+8,g.y*T+17);ctx.lineTo(g.x*T+3,g.y*T+21);ctx.closePath();ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(g.x*T+9,g.y*T+11,3,0,7);ctx.arc(g.x*T+16,g.y*T+11,3,0,7);ctx.fill();ctx.fillStyle='#111';ctx.beginPath();ctx.arc(g.x*T+10,g.y*T+11,1.3,0,7);ctx.arc(g.x*T+17,g.y*T+11,1.3,0,7);ctx.fill()});
+drawTrump(player.x*T+12,player.y*T+12);updateHud();}
+function drawTrump(x,y){ctx.save();ctx.translate(x,y);ctx.fillStyle='#f2a66d';ctx.beginPath();ctx.ellipse(0,1,9,10,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ffe2b0';ctx.beginPath();ctx.ellipse(-3,3,2.3,1.5,0,0,7);ctx.ellipse(4,3,2.3,1.5,0,0,7);ctx.fill();ctx.fillStyle='#593a2b';ctx.fillRect(-6,0,5,1.5);ctx.fillRect(2,0,5,1.5);ctx.fillStyle='#b66a4b';ctx.beginPath();ctx.ellipse(0,6,4,2,0,0,Math.PI);ctx.fill();ctx.fillStyle='#f4bd35';ctx.beginPath();ctx.moveTo(-9,-4);ctx.quadraticCurveTo(-5,-16,8,-9);ctx.quadraticCurveTo(12,-7,9,-3);ctx.quadraticCurveTo(2,-7,-5,-4);ctx.closePath();ctx.fill();ctx.fillStyle='#fff';ctx.fillRect(-4,10,8,3);ctx.fillStyle='#bf263d';ctx.beginPath();ctx.moveTo(0,12);ctx.lineTo(3,16);ctx.lineTo(0,20);ctx.lineTo(-2,16);ctx.closePath();ctx.fill();ctx.restore()}
+function end(win){running=false;clearInterval(timer);$('title').textContent=win?'MAZE CLEARED!':'GAME OVER';$('message').textContent=win?'You cleared the maze! Ready for a faster one?':'The ghosts caught you. Final score: '+score+'. Give it another shot!';$('start').textContent=win?'NEXT LEVEL':'PLAY AGAIN';$('overlay').style.display='grid';$('start').onclick=()=>{if(!win){score=0;level=1;lives=3}build();begin()};}
+function begin(){ $('overlay').style.display='none';running=true;clearInterval(timer);timer=setInterval(step,Math.max(85,155-level*8));draw()}
+$('start').onclick=()=>{score=0;level=1;lives=3;build();begin()};
+build();draw();
+})();
+</script></body></html>
