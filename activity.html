@@ -11,7 +11,7 @@
 <p class="muted">A player is considered active while their game sends a heartbeat. Names appear after a player enters one; otherwise they'll show as Guest.</p></section>
 </main>
 <script>
-const API='https://wxeseaandcdntnyrvjjy.supabase.co/functions/v1/game-activity',KEY='sb_publishable_-_ZQm_qWcO3HI1u1tGNCALw_VbifkvMB';
+const API='https://wxeseaandcdntnyrvjjy.supabase.co/functions/v1/game-activity',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind4ZXNlYWFuZGNkbnRueXJ2amp5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMzA0NDMsImV4cCI6MjExMzgwNjQ0M30.aVPOsXbD4gt0H8f_-PV6qJugecRDC5-IuJ7xpYYudgg';
 const $=id=>document.getElementById(id);let token='',timer=0;
 async function call(body,auth=''){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY,...(auth?{Authorization:'Bearer '+auth}:{})},body:JSON.stringify(body)});const d=await r.json().catch(()=>({error:'Unexpected server response'}));if(!r.ok)throw Error(d.error||'Request failed');return d}
 function date(v){if(!v)return '—';return new Date(v).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'})}
