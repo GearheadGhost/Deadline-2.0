@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#201008"><title>MECHANIC MAYHEM</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#a74c1c,#251008 75%);color:#fff0df;font:16px system-ui,sans-serif}main{max-width:980px;margin:auto;padding:14px}.top{display:flex;justify-content:space-between;gap:8px}.top a{color:#ffd09b;text-decoration:none;font-weight:900}.tag{font-size:10px;letter-spacing:2px;color:#ffc078;font-weight:900}h1{font-size:clamp(34px,8vw,62px);line-height:1;margin:12px 0;background:linear-gradient(90deg,#fff0c2,#ffb34f,#f45d21);background-clip:text;color:transparent}.sub{color:#f0c7a6}.panel{background:linear-gradient(145deg,#35190f,#1b0c08);border:1px solid #a64b1d;border-radius:18px;padding:12px;box-shadow:0 12px 35px #0008}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:9px}.stat{background:#54230f;border:1px solid #9a4319;border-radius:10px;padding:7px;text-align:center}.stat small{display:block;font-size:9px;letter-spacing:1px;color:#ffca94}.stat b{font-size:clamp(15px,3.5vw,22px)}.frame{position:relative;border:2px solid #a95322;border-radius:14px;overflow:hidden;background:#24130d}.frame canvas{display:block;width:100%;height:auto;aspect-ratio:900/500;touch-action:none}.overlay{position:absolute;inset:0;background:#100905ed;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;z-index:3}.modal{width:min(430px,100%)}.modal h2{font-size:clamp(25px,6vw,38px);margin:6px 0;color:#ffbd6b}.modal p{color:#f0c7a6;line-height:1.45}.btn{border:1px solid #ffc078;border-radius:12px;padding:12px 17px;background:linear-gradient(135deg,#ff9b35,#e65a16);color:#210d05;font-weight:1000;cursor:pointer}.btn.primary{width:100%;font-size:18px;margin-top:8px}.btn.secondary{background:#542515;color:#fff0df}.hidden{display:none!important}input{width:100%;padding:13px;border-radius:10px;border:1px solid #b85b2a;background:#1c0d08;color:#fff0df;font-size:18px;margin:8px 0}.controls{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:10px;margin-top:10px}.controls button{min-height:58px;border:1px solid #ffc078;border-radius:13px;background:linear-gradient(135deg,#8d3a15,#51200d);color:#fff0df;font-size:22px;font-weight:1000;touch-action:none;user-select:none}.controls .jump{background:linear-gradient(135deg,#ffb34f,#ed6b1c);color:#241006;font-size:18px}.help{font-size:12px;color:#e0b99b;line-height:1.5}.board{margin-top:14px}.board h2{margin:0 0 8px;font-size:19px}.scores{display:grid;gap:5px}.scoreRow{display:grid;grid-template-columns:30px 1fr auto;gap:8px;padding:8px 10px;border-radius:8px;background:#542515;font-size:13px}.scoreRow b:last-child{color:#ffd09b}.muted{color:#e0b99b}.pill{display:inline-block;padding:4px 8px;background:#60270f;border:1px solid #a64b1d;border-radius:99px;font-size:10px;color:#ffd09b}@media(max-width:430px){main{padding:9px}.panel{padding:8px}.stats{gap:4px}.stat{padding:6px 2px}.stat small{font-size:8px}.frame canvas{aspect-ratio:900/560}.controls button{min-height:55px}}
+</style></head><body><main><div class="top"><a href="games.html">← ALL GAMES</a><span class="tag">GEARHEAD GHOST ARCADE</span></div><h1>MECHANIC MAYHEM</h1><p class="sub">A mechanic-shop platform adventure. Stomp runaway tires, collect lug nuts, and clear every garage!</p>
+<section class="panel"><div class="stats"><div class="stat"><small>SCORE</small><b id="score">0</b></div><div class="stat"><small>LUG NUTS</small><b id="bolts">0</b></div><div class="stat"><small>TIRES STOMPED</small><b id="stomps">0</b></div><div class="stat"><small>GARAGES</small><b id="levels">0</b></div><div class="stat"><small>LIVES</small><b id="lives">♥♥♥</b></div></div>
+<div class="frame"><canvas id="game" width="900" height="500"></canvas>
+<div class="overlay" id="startOverlay"><div class="modal"><div class="tag">GEARHEAD GHOST ORIGINAL</div><h2>WELCOME TO THE SHOP!</h2><p>Play as a Trump-inspired mechanic. Jump over pits, collect golden lug nuts, grab wrenches for an extra life, and stomp tire goombas.</p><p><span class="pill">MOVE: A / D or ◀ ▶</span> <span class="pill">JUMP: SPACE / W / ↑</span></p><p>Reach the green EXIT at the end of each garage. You start with three lives!</p><button class="btn primary" id="start">START THE SHIFT</button></div></div>
+<div class="overlay hidden" id="endOverlay"><div class="modal"><div class="tag">SHIFT OVER</div><h2>THE SHOP IS CLOSED!</h2><p id="endSummary"></p><input id="playerName" maxlength="18" placeholder="Enter your name" autocomplete="nickname"><button class="btn primary" id="save">SAVE SCORE</button><button class="btn secondary" id="again">PLAY AGAIN</button><p class="help" id="saveStatus"></p></div></div>
+<div class="overlay hidden" id="levelOverlay"><div class="modal"><div class="tag">GARAGE CLEARED</div><h2 id="levelTitle">NEXT GARAGE!</h2><p id="levelSummary">Moving to the next shop…</p></div></div>
+</div><div class="controls"><button id="left">◀</button><button id="right">▶</button><button class="jump" id="jump">JUMP ⤴</button></div><p class="help">Tip: land on top of a tire to stomp it. Wrenches restore a life. The next garage loads automatically after a short celebration. Every garage gets tougher!</p></section>
+<section class="panel board"><h2>🏆 GLOBAL TOP 10</h2><div class="scores" id="scores"><div class="muted">Loading leaderboard…</div></div></section></main>
+<script>
+(()=>{
+'use strict';
+const API='https://wxeseaandcdntnyrvjjy.supabase.co/rest/v1/mechanic_mayhem_scores',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind4ZXNlYWFuZGNkbnRueXJ2amp5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMzA0NDMsImV4cCI6MjExMzgwNjQ0M30.aVPOsXbD4gt0H8f_-PV6qJugecRDC5-IuJ7xpYYudgg';
+const $=id=>document.getElementById(id),c=$('game'),g=c.getContext('2d'),W=900,H=500,FLOOR=430;
+let mode='menu',raf=0,last=0,level=1,score=0,bolts=0,stomps=0,lives=3,worldW=3000,camera=0,player,platforms=[],pits=[],tires=[],items=[],oil=[],bits=[],keys={},touch={l:false,r:false},jumpQueued=false,levelTimer=0,invulnerable=0,saved=false,audio;
+const rand=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function sound(f=400,d=.08){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),v=audio.createGain();o.type='triangle';o.frequency.value=f;v.gain.setValueAtTime(.035,audio.currentTime);v.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.connect(v);v.connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch(e){}}
+function hud(){$('score').textContent=score.toLocaleString();$('bolts').textContent=bolts;$('stomps').textContent=stomps;$('levels').textContent=level-1;$('lives').textContent='♥'.repeat(lives)+'♡'.repeat(3-lives)}
+function rect(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
+function makePlayer(){player={x:65,y:FLOOR-54,w:38,h:54,vx:0,vy:0,ground:true,face:1,inv:0,anim:0}}
+function buildLevel(){
+ worldW=3000+Math.min(level*230,1800);camera=0;platforms=[];pits=[];tires=[];items=[];oil=[];bits=[];
+ let x=480;while(x<worldW-240){if(Math.random()<.58){let w=70+Math.min(level*3,35);pits.push({x,w});x+=w+rand(270,400)}else x+=rand(250,400)}
+ for(let x=240;x<worldW-200;x+=rand(250,370))if(Math.random()<.76)platforms.push({x,y:FLOOR-rand(95,175),w:rand(105,185),h:17,kind:Math.random()<.5?'lift':'bench'});
+ for(let x=370;x<worldW-150;x+=rand(290,430)){if(!pits.some(p=>x>p.x-45&&x<p.x+p.w+45))tires.push({x:x+rand(-35,45),r:22,v:(Math.random()<.5?-1:1)*(55+level*6),min:x-100,max:x+115,alive:true})}
+ for(let x=220;x<worldW-100;x+=rand(110,165)){let y=Math.random()<.38?FLOOR-rand(110,180):FLOOR-62;items.push({x,y,type:Math.random()<.11?'wrench':'bolt',taken:false,phase:rand(0,6)})}
+ for(let x=650;x<worldW-200;x+=rand(360,540))if(!pits.some(p=>x>p.x-40&&x<p.x+p.w+40))oil.push({x,w:rand(40,70),used:false});
+ makePlayer();hud()
+}
+function start(){level=1;score=bolts=stomps=0;lives=3;saved=false;buildLevel();mode='play';$('startOverlay').classList.add('hidden');$('endOverlay').classList.add('hidden');$('levelOverlay').classList.add('hidden');$('playerName').value=localStorage.getItem('gg_player_name')||'';last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);sound(540)}
+function burst(x,y,col,n=8){for(let i=0;i<n;i++)bits.push({x,y,vx:rand(-150,150),vy:rand(-210,-35),t:rand(.25,.6),col})}
+function hurt(){if(player.inv>0||mode!=='play')return;lives--;player.inv=1.5;player.vy=-410;player.vx=-player.face*170;hud();sound(110,.2);burst(player.x+18,player.y+22,'#ff9841');if(lives<=0)finish()}
+function jump(){if(player.ground&&mode==='play'){player.vy=-680;player.ground=false;jumpQueued=false;sound(450)}}
+function down(e){let k=e.key.toLowerCase();if(['arrowleft','arrowright','arrowup',' ','a','d','w'].includes(k))e.preventDefault();keys[k]=true;if(['arrowup',' ','w'].includes(k)&&!e.repeat)jumpQueued=true}
+function up(e){keys[e.key.toLowerCase()]=false}
+window.addEventListener('keydown',down);window.addEventListener('keyup',up);window.addEventListener('blur',()=>{keys={};touch={l:false,r:false}});
+function hold(id,prop){let el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();touch[prop]=true;if(prop==='jump')jumpQueued=true});['pointerup','pointercancel','pointerleave'].forEach(t=>el.addEventListener(t,e=>{e.preventDefault();touch[prop]=false}))}
+hold('left','l');hold('right','r');hold('jump','jump');
+function update(dt){
+ if(mode!=='play')return;
+ let l=keys.a||keys.arrowleft||touch.l,r=keys.d||keys.arrowright||touch.r;
+ if(l){player.vx-=2050*dt;player.face=-1}else if(r){player.vx+=2050*dt;player.face=1}else player.vx*=Math.pow(.0007,dt);
+ player.vx=clamp(player.vx,-Math.min(300+level*5,390),Math.min(300+level*5,390));
+ if(jumpQueued)jump();
+ let oldY=player.y;player.vy+=1800*dt;player.x+=player.vx*dt;player.x=Math.max(0,player.x);
+ player.y+=player.vy*dt;player.ground=false;
+ let foot=player.x+player.w/2,overPit=pits.some(p=>foot>p.x&&foot<p.x+p.w),floorY=overPit?H+180:FLOOR;
+ if(player.vy>=0&&oldY+player.h<=floorY&&player.y+player.h>=floorY){player.y=floorY-player.h;player.vy=0;player.ground=true}
+ for(let p of platforms)if(player.vy>=0&&oldY+player.h<=p.y&&player.y+player.h>=p.y&&player.x+player.w>p.x&&player.x<p.x+p.w){player.y=p.y-player.h;player.vy=0;player.ground=true}
+ for(let t of tires){if(!t.alive)continue;t.x+=t.v*dt;if(t.x<t.min||t.x>t.max)t.v*=-1;let b={x:t.x-t.r,y:FLOOR-t.r*2,w:t.r*2,h:t.r*2},a={x:player.x+4,y:player.y+5,w:player.w-8,h:player.h-7};if(rect(a,b)){if(player.vy>90&&oldY+player.h<b.y+17){t.alive=false;player.vy=-440;score+=250;stomps++;burst(t.x,FLOOR-20,'#ffb94f',12);sound(180);hud()}else hurt()}}
+ for(let it of items){if(it.taken)continue;let y=it.y+Math.sin(performance.now()/190+it.phase)*4,b={x:it.x-11,y:y-11,w:22,h:22};if(rect(player,b)){it.taken=true;if(it.type==='bolt'){bolts++;score+=100;sound(760)}else{lives=Math.min(3,lives+1);score+=150;sound(880)}burst(it.x,y,it.type==='bolt'?'#ffdc55':'#9bff9b');hud()}}
+ for(let o of oil)if(!o.used&&rect({x:player.x+4,y:player.y+player.h-12,w:player.w-8,h:12},{x:o.x,y:FLOOR-8,w:o.w,h:10})){o.used=true;hurt()}
+ if(player.inv>0)player.inv-=dt;
+ if(player.y>H+100){lives=0;hud();finish();return}
+ if(player.x>=worldW-95){score+=500;level++;hud();mode='transition';levelTimer=1.35;$('levelTitle').textContent='GARAGE '+(level-1)+' CLEARED!';$('levelSummary').textContent='Next garage loading…';$('levelOverlay').classList.remove('hidden');sound(650,.2);return}
+ camera=clamp(player.x-300,0,worldW-W);player.anim+=dt*10;
+ for(let i=bits.length-1;i>=0;i--){let p=bits[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=500*dt;p.t-=dt;if(p.t<=0)bits.splice(i,1)}
+}
+function rr(x,y,w,h,r,col,stroke){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=col;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=2;g.stroke()}}
+function background(){
+ let grad=g.createLinearGradient(0,0,0,H);grad.addColorStop(0,'#efa04a');grad.addColorStop(.65,'#8e4827');grad.addColorStop(1,'#392016');g.fillStyle=grad;g.fillRect(0,0,W,H);g.fillStyle='#63371f';g.fillRect(0,0,W,330);
+ for(let x=-(camera*.25%150);x<W;x+=150){g.fillStyle='#77462b';g.fillRect(x,50,5,260);g.strokeStyle='#a86c3d';g.strokeRect(x+9,76,125,210)}
+ for(let x=-(camera*.45%380);x<W;x+=380){rr(x+30,185,112,10,3,'#d17c32');for(let j=0;j<4;j++){g.fillStyle=['#d24d24','#e3b23c','#5686a0','#4d9b61'][j];g.fillRect(x+40+j*23,154,16,30)}rr(x+205,215,70,95,5,'#253b45','#101d23');g.fillStyle='#f5b642';g.fillRect(x+215,230,50,7)}
+ rr(620,20,220,62,8,'#2b170d','#ffbd67');g.fillStyle='#ffe2a8';g.font='900 22px system-ui';g.textAlign='center';g.fillText('GHOST GARAGE',730,59);
+}
+function draw(){
+ background();g.save();g.translate(-camera,0);
+ // Floor and hazards.
+ g.fillStyle='#27231f';g.fillRect(camera,FLOOR, W+camera,H-FLOOR);g.fillStyle='#e28b37';g.fillRect(camera,FLOOR,W+camera,8);
+ for(let x=Math.floor(camera/80)*80;x<camera+W+80;x+=80){g.fillStyle='#54483f';g.fillRect(x,FLOOR+25,40,8);g.fillStyle='#30251f';g.fillRect(x+40,FLOOR+25,40,8)}
+ for(let p of pits){g.fillStyle='#090706';g.fillRect(p.x,FLOOR,p.w,H-FLOOR);g.fillStyle='#a94d1d';g.fillRect(p.x,FLOOR,p.w,6)}
+ for(let p of platforms){rr(p.x,p.y,p.w,p.h,4,p.kind==='lift'?'#9aa4a5':'#c27a3d','#422718');g.fillStyle='#f2c15b';g.fillRect(p.x+7,p.y+5,p.w-14,4)}
+ for(let o of oil)if(!o.used){g.fillStyle='#151c20';g.beginPath();g.ellipse(o.x+o.w/2,FLOOR-4,o.w/2,7,0,0,Math.PI*2);g.fill();g.fillStyle='#526c73';g.fillRect(o.x+10,FLOOR-9,o.w-20,2)}
+ for(let it of items)if(!it.taken){let y=it.y+Math.sin(performance.now()/190+it.phase)*4;if(it.type==='bolt'){g.fillStyle='#ffd64c';g.beginPath();g.arc(it.x,y,10,0,Math.PI*2);g.fill();g.fillStyle='#8c5013';g.beginPath();g.arc(it.x,y,4,0,Math.PI*2);g.fill()}else{g.fillStyle='#8dff8c';g.font='bold 25px system-ui';g.textAlign='center';g.fillText('🔧',it.x,y+9)}}
+ for(let t of tires)if(t.alive){g.save();g.translate(t.x,FLOOR-t.r);g.rotate(performance.now()/500*t.v/60);g.fillStyle='#17191b';g.beginPath();g.arc(0,0,t.r,0,Math.PI*2);g.fill();g.strokeStyle='#687077';g.lineWidth=5;g.stroke();g.fillStyle='#b9b9b2';g.beginPath();g.arc(0,0,8,0,Math.PI*2);g.fill();g.strokeStyle='#8b9294';g.lineWidth=2;for(let a=0;a<8;a++){g.rotate(Math.PI/4);g.beginPath();g.moveTo(10,0);g.lineTo(17,0);g.stroke()}g.restore()}
+ // Exit sign.
+ rr(worldW-110,FLOOR-115,70,85,8,'#17633a','#b9f6ad');g.fillStyle='#e4ffe2';g.font='900 18px system-ui';g.textAlign='center';g.fillText('EXIT',worldW-75,FLOOR-78);g.font='30px system-ui';g.fillText('➜',worldW-75,FLOOR-40);
+ drawPlayer();
+ for(let p of bits){g.globalAlpha=clamp(p.t*2,0,1);g.fillStyle=p.col;g.fillRect(p.x,p.y,5,5)}g.globalAlpha=1;g.restore();
+ if(mode==='transition'){g.fillStyle='#fff0d8';g.font='900 27px system-ui';g.textAlign='center';g.fillText('NEXT GARAGE INCOMING!',W/2,125)}
+}
+function drawPlayer(){
+ if(player.inv>0&&Math.floor(performance.now()/90)%2===0)return;
+ let x=player.x,y=player.y;g.save();g.translate(x+player.w/2,y);if(player.face<0)g.scale(-1,1);
+ // shoes, mechanic overalls, jacket, white shirt and red tie.
+ g.fillStyle='#2c1710';g.fillRect(-17,47,15,7);g.fillRect(3,47,15,7);g.fillStyle='#254c72';g.fillRect(-15,29,30,19);g.fillStyle='#315d87';g.fillRect(-12,27,24,8);g.fillStyle='#f2eee3';g.fillRect(-5,28,10,17);g.fillStyle='#d62925';g.beginPath();g.moveTo(0,29);g.lineTo(-3,34);g.lineTo(0,44);g.lineTo(3,34);g.fill();
+ // arms
+ g.strokeStyle='#f0bd8d';g.lineWidth=7;g.lineCap='round';g.beginPath();g.moveTo(-12,31);g.lineTo(-20,41);g.moveTo(12,31);g.lineTo(20,40);g.stroke();
+ // face and hair silhouette, Trump-inspired swoop.
+ g.fillStyle='#efbd91';g.beginPath();g.arc(0,16,14,0,Math.PI*2);g.fill();g.fillStyle='#e5a83c';g.beginPath();g.moveTo(-14,12);g.quadraticCurveTo(-13,-4,2,1);g.quadraticCurveTo(17,-4,14,9);g.quadraticCurveTo(5,3,-2,8);g.quadraticCurveTo(-8,7,-14,12);g.fill();g.fillStyle='#33251d';g.fillRect(-7,15,4,2);g.fillRect(4,15,4,2);g.strokeStyle='#8d382a';g.lineWidth=1.5;g.beginPath();g.moveTo(-3,23);g.quadraticCurveTo(1,26,5,22);g.stroke();
+ // mechanic cap badge
+ g.fillStyle='#e6b13d';g.fillRect(-9,2,18,4);g.restore();
+}
+function loop(now){let dt=Math.min(.033,(now-last)/1000||0);last=now;if(mode==='play')update(dt);else if(mode==='transition'){levelTimer-=dt;if(levelTimer<=0){$('levelOverlay').classList.add('hidden');buildLevel();mode='play'}}draw();if(mode==='play'||mode==='transition')raf=requestAnimationFrame(loop)}
+function finish(){if(mode==='end')return;mode='end';cancelAnimationFrame(raf);$('levelOverlay').classList.add('hidden');$('endSummary').textContent='Score: '+score.toLocaleString()+' · Garage '+level+' reached · '+bolts+' lug nuts · '+stomps+' tires stomped.';$('endOverlay').classList.remove('hidden');$('playerName').value=localStorage.getItem('gg_player_name')||''}
+async function loadBoard(){try{let r=await fetch(API+'?select=player_name,high_score,levels_cleared,created_at&order=high_score.desc,created_at.asc&limit=10',{headers:{apikey:KEY,Authorization:'Bearer '+KEY}});if(!r.ok)throw Error('HTTP '+r.status);let rows=await r.json();$('scores').innerHTML=rows.length?rows.map((v,i)=>'<div class="scoreRow"><b>'+(i+1)+'.</b><span>'+escapeHtml(v.player_name)+' <small class="muted">· '+v.levels_cleared+' garages</small></span><b>'+Number(v.high_score).toLocaleString()+'</b></div>').join(''):'<div class="muted">No scores yet. Set the first record!</div>'}catch(e){$('scores').textContent='Leaderboard temporarily unavailable.'}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function saveScore(){if(saved)return;let name=$('playerName').value.trim().slice(0,18);if(!name){$('saveStatus').textContent='Enter your name first.';return}saved=true;$('save').disabled=true;$('saveStatus').textContent='Saving…';localStorage.setItem('gg_player_name',name);try{let r=await fetch(API,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({player_name:name,high_score:score,levels_cleared:level-1,bolts_collected:bolts,tires_stomped:stomps})});if(!r.ok)throw Error('HTTP '+r.status);$('saveStatus').textContent='Score saved to the global leaderboard!';await loadBoard()}catch(e){saved=false;$('save').disabled=false;$('saveStatus').textContent='Could not save right now. Try again.'}}
+$('start').addEventListener('click',start);$('again').addEventListener('click',start);$('save').addEventListener('click',saveScore);loadBoard();hud();
+})();
+</script></body></html>
